@@ -109,7 +109,7 @@ Register-Cleanup
 # -----------------------------------------------------------------------------
 
 function Get-LatestVersion {
-    $configUrl = "$script:RepoUrl/raw/main/config.yml"
+    $configUrl = "$script:RepoUrl/raw/windows-powershell-support/config.yml"
     try {
         $response = Invoke-WebRequest -Uri $configUrl -UseBasicParsing
         $content = $response.Content
@@ -133,7 +133,7 @@ function Download-File {
         [string]$DestPath
     )
 
-    $fileUrl = "$script:RepoUrl/raw/main/$RelativePath"
+    $fileUrl = "$script:RepoUrl/raw/windows-powershell-support/$RelativePath"
 
     try {
         $destDir = Split-Path -Parent $DestPath
@@ -180,7 +180,7 @@ function Should-Exclude {
 }
 
 function Get-AllRepoFiles {
-    $branch = 'main'
+    $branch = 'windows-powershell-support'
 
     # Extract owner and repo name from URL
     $repoPath = $script:RepoUrl -replace '^https://github.com/', ''
