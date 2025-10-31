@@ -1,4 +1,4 @@
-# =============================================================================
+﻿# =============================================================================
 # Agent OS Common Functions (PowerShell)
 # Shared utilities for Agent OS scripts
 # =============================================================================
@@ -1085,7 +1085,7 @@ function ConvertTo-HumanNameCapitalized {
     
     # Replace known acronyms with uppercase version
     foreach ($acronym in $acronyms) {
-        $name = $name -replace "\b$acronym\b", $acronym -casesensitive:$false
+        $name = $name -replace "(?i)\b$acronym\b", $acronym
     }
     
     return $name
@@ -1198,4 +1198,4 @@ function Install-ImproveSkillsCommand {
 }
 
 # Export functions (PowerShell module pattern)
-Export-ModuleMember -Function *
+# Export-ModuleMember -Function *  # Only needed when used as a module, not when dot-sourced
